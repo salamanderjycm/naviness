@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Feliz Navidad, Ness</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #132a2e, #090f12);
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #e6edf3;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flake {
+      position: absolute;
+      top: -10px;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: #0d161a;
+      border: 1px solid #1f3b40;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .header {
+      background: #080e11;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #1f3b40;
+      font-size: 0.85rem;
+      color: #7ee787;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+    .content {
+      padding: 26px;
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+    .keyword { color: #ff7b72; }
+    .func { color: #f2cc60; }
+    .string { color: #79c0ff; }
+    .comment { color: #8b949e; font-style: italic; }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #1f6feb, #238636);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    #output {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: #080e11;
+      border-left: 4px solid #f2cc60;
+      border-radius: 8px;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      animation: fadeIn 0.45s ease;
+    }
+    #output h2 { color: #f2cc60; margin-bottom: 10px; font-size: 1.35rem; }
+    #output p { color: #d0d7de; line-height: 1.6; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="card">
+    <div class="header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span style="margin-left: 8px;">navidad_ness.py</span>
+    </div>
+    <div class="content">
+      <pre><span class="keyword">def</span> <span class="func">mensaje_navidad</span>(Ness):
+    deseos = [
+        <span class="string">"Mucha paz y salud"</span>,
+        <span class="string">"Suerte en cada proyecto"</span>,
+        <span class="string">"Motivos de sobra para sonreír"</span>
+    ]
+    <span class="comment"># Para una persona que hace la diferencia</span>
+    <span class="keyword">return</span> <span class="string">"🎄 ¡Feliz Navidad, {Ness}! ✨"</span>
+
+<span class="func">mensaje_navidad</span>(<span class="string">"Ness"</span>)</pre>
+
+      <button onclick="mostrar()">▶ Ejecutar mensaje para Ness</button>
+
+      <div id="output">
+        <h2>🎄 ¡Feliz Navidad, Ness! ✨</h2>
+        <p>Que estas fiestas te traigan calma, buenos momentos y mucha alegría. Gracias por ser una persona tan especial; te deseo lo mejor para lo que viene.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function mostrar() {
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+    }
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'flake';
+      const size = Math.random() * 4 + 2 + 'px';
+      flake.style.width = size;
+      flake.style.height = size;
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = Math.random() * 5 + 4 + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
